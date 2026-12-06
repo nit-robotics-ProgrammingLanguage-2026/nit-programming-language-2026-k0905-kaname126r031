@@ -3,21 +3,26 @@
 
 int main(void)
 {
-    char str[100];
-    int len;
-    int i;
+    char text[100];
+    char *left;
+    char *right;
     char temp;
 
-    scanf("%s", str);
-    len = strlen(str);
+    scanf("%99s", text);
 
-    for (i = 0; i < len / 2; i++)
+    left = text;
+    right = text + strlen(text) - 1;
+    /* 先頭側と末尾側から中央へ向かって交換する */
+    while (left < right)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        temp = *left;
+        *left = *right;
+        *right = temp;
+        left++;
+        right--;
     }
 
-    printf("%s", str);
+    /* 反転後の文字列を表示する */
+    printf("%s", text);
     return 0;
 }
